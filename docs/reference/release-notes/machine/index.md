@@ -15,7 +15,7 @@ OpenSearch.
 
 - [Revision 168](reference-release-notes-revision-168) - September 2024
 - [Revision 315](reference-release-notes-revision-315) - December 2025
-- [Revision 433](reference-release-notes-revision-433) - November 2026
+- [Revisions 430-433](reference-release-notes-revision-430-433) - November 2026
 
 ```{toctree}
 ---
@@ -25,5 +25,5 @@ hidden:
 ---
 Revision 168 <revision-168.md>
 Revision 315 <revision-315.md>
-Revision 433 <revision-433.md>
+Revisions 430-433 <revision-430-433.md>
 ```

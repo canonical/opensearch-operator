@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Charmed OpenSearch Revision 433 release notes - OpenSearch 2.19.6, ARM64 support, GCS snapshots, SMTP and LDAP.
+    description: Charmed OpenSearch Revisions 430-433 release notes - OpenSearch 2.19.6, ARM64 support, GCS snapshots, SMTP and LDAP.
 ---
 
 <!--
@@ -36,7 +36,7 @@ Auto-sort (enabled by request; ran per repository, no entry was edited or moved 
 Edits made to entry text (spelling, formatting only): typos corrected (accommodating, exclusiveness, explicitly, flaky, Dependencies), acronyms capitalised (US, URL, PR, CA, TLS, GCS, SMTP, PyPI), code-like tokens put in backticks, empty "patch()" scope removed, Jira IDs recovered from lowercase scopes, missing PR links added to three library entries (PR #167, #169, #170) and a commit link kept for the one artifacts entry without a PR. Link texts are prefixed (Library PR, Artifacts PR) because PR numbers repeat across repositories.
 
 TODOs for the release owner
-- Verify the release revision. The title uses 433 because the last four revisions were allocated in groups of four (426-429) and the next group would be 430-433; use the higher number. If the published number differs, update the title, the file name, the anchor, the description and the Compatibility table.
+- Verify the release revisions. The title uses the range 430-433 because the last four revisions were allocated in groups of four (426-429) and the next group would be 430-433; the page covers all four revisions. If the published numbers differ, update the title, the file name, the anchor, the description, the intro, the redirects in docs/redirects.txt and the Compatibility table.
 - Set the release date on the line under the title.
 - Verify the revision to platform mapping in the Compatibility table against Charmhub (charmcraft revisions opensearch and charmcraft revisions opensearch-dashboards) and link each revision to its git tag once the tags exist. Each charm gets four revisions (Ubuntu 22.04 and 24.04, AMD64 and ARM64). Charmed OpenSearch 430-433 follows the upload order seen in the last three releases (24.04 ARM64, 24.04 AMD64, 22.04 AMD64, 22.04 ARM64). Charmed OpenSearch Dashboards 101-104 is a best guess copied from the most recent release (97-100: 24.04 ARM64, 22.04 ARM64, 24.04 AMD64, 22.04 AMD64), because its upload order has differed in every release checked.
 - Confirm the pinned library versions in both charms before publishing. The list includes library commits made after v2.0.10 (OpenSearch library) and v2.0.2 (OpenSearch Dashboards library); remove any that the released charm does not ship.
@@ -45,11 +45,14 @@ TODOs for the release owner
 - Run the docs checks (make spelling, make linkcheck) again after any edit to this page.
 -->
 
-(reference-release-notes-revision-433)=
+(reference-release-notes-revision-430-433)=
 
-# Revision 433
+# Revisions 430-433
 
 November 30, 2026
+
+This release is published as Charmed OpenSearch revisions 430-433 and Charmed OpenSearch Dashboards revisions 101-104,
+one for every combination of Ubuntu base and architecture. See the Compatibility section for the full mapping.
 
 This release of Charmed OpenSearch upgrades OpenSearch and OpenSearch Dashboards to 2.19.6, adds support for the ARM64
 architecture, and moves the charm logic into the OpenSearch and OpenSearch Dashboards single-kernel libraries.
