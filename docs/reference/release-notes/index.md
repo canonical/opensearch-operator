@@ -9,18 +9,20 @@ myst:
 # Release notes
 
 Release notes for Charmed OpenSearch, summarising new features, bug fixes and backwards-incompatible changes in each
-version.
+version. Release notes are organised by deployment substrate.
 
 See also the [guide on how to perform minor upgrades](how-to-minor-upgrade).
 
-## Releases
+## Machine releases
 
-Stable releases are published in the `2/stable` channel of CharmHub, where `2` indicates the major version of
+Stable releases are published in the `2/stable` channel of Charmhub, where `2` indicates the major version of
 OpenSearch.
 
-- [Revision 168](reference-release-notes-revision-168) - September 2024
-- [Revision 315](reference-release-notes-revision-315) - December 2025
 - [Revision 433](reference-release-notes-revision-433) - November 2026
+- [Revision 315](reference-release-notes-revision-315) - December 2025
+- [Revision 168](reference-release-notes-revision-168) - September 2024
+
+See all [Machine releases](reference-release-notes-machine-index).
 
 ## Release policy and schedule
 
@@ -36,7 +38,5 @@ available.
 titlesonly:
 hidden:
 ---
-Revision 168 <revision-168>
-Revision 315 <revision-315>
-Revision 433 <revision-433>
+Machine <machine/index.md>
 ```
