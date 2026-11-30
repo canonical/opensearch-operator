@@ -20,6 +20,7 @@ OpenSearch.
 
 - [Revision 168](reference-release-notes-revision-168) - September 2024
 - [Revision 315](reference-release-notes-revision-315) - December 2025
+- [Revision 433](reference-release-notes-revision-433) - November 2026
 
 ## Release policy and schedule
 
@@ -37,4 +38,5 @@ hidden:
 ---
 Revision 168 <revision-168>
 Revision 315 <revision-315>
+Revision 433 <revision-433>
 ```
