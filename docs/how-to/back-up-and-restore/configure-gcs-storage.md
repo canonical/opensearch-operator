@@ -42,9 +42,8 @@ Deploy the charm:
 juju deploy gcs-integrator --channel 1/stable
 ```
 
-Store the service-account key in a
-[Juju secret](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/secret/) and grant access to the
-integrator:
+Store the service-account key in a [Juju secret](https://canonical.com/juju/docs/juju-cli/latest/reference/secret/) and
+grant access to the integrator:
 
 ```shell
 juju add-secret gcs-secret secret-key#file=service-account.json
