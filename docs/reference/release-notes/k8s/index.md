@@ -18,7 +18,6 @@ OpenSearch.
 ```{toctree}
 ---
 titlesonly:
-maxdepth: 1
 hidden:
 ---
 Revisions 81-85 <revision-81-85.md>

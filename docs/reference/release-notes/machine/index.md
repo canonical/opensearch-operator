@@ -21,7 +21,6 @@ OpenSearch.
 ```{toctree}
 ---
 titlesonly:
-maxdepth: 1
 hidden:
 ---
 Revisions 434-437 <revision-434-437.md>
