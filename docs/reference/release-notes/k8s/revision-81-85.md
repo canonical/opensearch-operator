@@ -15,7 +15,9 @@ Check before publishing
 - Verify the snap revision behind each rock (OpenSearch 412 AMD64 and 413 ARM64, Dashboards 287 AMD64 and 286 ARM64). The charmed rocks stage the snaps of the same name; the image digests are pinned in `kubernetes/metadata.yaml` of both charms.
 - Verify the release date and the minimum Juju version (3.5+ is copied from the machine notes; the K8s charms declare only `k8s-api`).
 - Library PR #85 is listed under Bug fixes (it changes TLS and CA rotation code, but its title says integration tests). Library PR #64 is listed as the K8s support feature because it carries the "Add K8s support" commit.
-- The list is curated and not exhaustive. Auto-sort was on and moved entries by title and changed files; check the Features and Bug fixes sections. Review the border cases in the comments at the end of the Other improvements sections.
+- The list is curated and not exhaustive. Auto-sort was on and moved entries by title and changed files; check the Features and Bug fixes sections.
+- Review the border cases in the hidden comments at the end of the sections, and decide whether to include them. Entries rejected in the PR #896 review (#190, #110, #211) are already removed.
+- Library PR #206 (snapshot status timeout) was moved to the border cases after the PR #896 review; decide whether it belongs in the notes.
 -->
 
 (reference-release-notes-revision-81-85)=
@@ -53,89 +55,73 @@ This release includes the following new features:
   ([PR #15](https://github.com/canonical/opensearch-artifacts/pull/15))
 - Publish the OpenSearch 2.19.7 rock ([PR #51](https://github.com/canonical/opensearch-artifacts/pull/51))
 
-### Security
-
-This release includes the following security fixes:
-
-- Remove logging that could leak passwords
-  ([PR #190](https://github.com/canonical/opensearch-single-kernel-library/pull/190))
-
 ### Bug fixes
 
 This release includes the following bug fixes:
 
-- Fix the `set-password` action description and add the missing data-integrator step to the OAuth guide
-  ([PR #881](https://github.com/canonical/opensearch-operator/pull/881))
-- Include the charm icon in the charm package ([PR #888](https://github.com/canonical/opensearch-operator/pull/888))
 - Fix a mismatch between old certificates and new private keys on units that receive certificates before the leader
   ([PR #82](https://github.com/canonical/opensearch-single-kernel-library/pull/82))
 - Fix TLS keystore and truststore handling and CA rotation logic for large deployments
   ([PR #85](https://github.com/canonical/opensearch-single-kernel-library/pull/85))
 - Fix start requests being dropped and security index initialization racing ahead of cluster managers in large
   deployments on K8s ([PR #113](https://github.com/canonical/opensearch-single-kernel-library/pull/113))
-- \[[DPE-10850](https://warthogs.atlassian.net/browse/DPE-10850)\] Fix backward incompatibility in upgrades
-  ([PR #151](https://github.com/canonical/opensearch-single-kernel-library/pull/151))
-- \[[DPE-10876](https://warthogs.atlassian.net/browse/DPE-10876)\] Fix a race in the cluster formation check and add
-  re-join diagnostics ([PR #153](https://github.com/canonical/opensearch-single-kernel-library/pull/153))
-- \[[DPE-10893](https://warthogs.atlassian.net/browse/DPE-10893)\] Fix the node status check in `peer-relation-changed`
-  and keep relation endpoints when the cluster is unreachable
-  ([PR #159](https://github.com/canonical/opensearch-single-kernel-library/pull/159))
-- Fix unusable partial snapshots caused by prematurely closed connections to Azure
-  ([PR #163](https://github.com/canonical/opensearch-single-kernel-library/pull/163))
-- Fix a crash when a peer cluster application is removed
-  ([PR #171](https://github.com/canonical/opensearch-single-kernel-library/pull/171))
-- Fix skipped TLS certificate renewals
-  ([PR #173](https://github.com/canonical/opensearch-single-kernel-library/pull/173))
-- Fix excessive HTTP request logging by the Kubernetes client at the debug log level
-  ([PR #185](https://github.com/canonical/opensearch-single-kernel-library/pull/185))
-- \[[DPE-11207](https://warthogs.atlassian.net/browse/DPE-11207)\] Fix clean-ups when a relation departs
-  ([PR #193](https://github.com/canonical/opensearch-single-kernel-library/pull/193))
-- Fix CA rotation propagation to external clients
-  ([PR #202](https://github.com/canonical/opensearch-single-kernel-library/pull/202))
-- Fix a deferred start event while a unit is being removed
-  ([PR #204](https://github.com/canonical/opensearch-single-kernel-library/pull/204))
-- Increase the snapshot status request timeout from 5 to 30 seconds
-  ([PR #206](https://github.com/canonical/opensearch-single-kernel-library/pull/206))
-- Fix lost keystore credentials for plugins and backups after a pod restart or refresh
-  ([PR #207](https://github.com/canonical/opensearch-single-kernel-library/pull/207))
-- \[[DPE-11184](https://warthogs.atlassian.net/browse/DPE-11184)\] Fix client index status being checked before the
-  index is requested and clearing other clients' statuses
-  ([PR #208](https://github.com/canonical/opensearch-single-kernel-library/pull/208))
-- Fix deleting fields with empty values
-  ([PR #209](https://github.com/canonical/opensearch-single-kernel-library/pull/209))
-- Fix profile validation when the profile configuration changes
-  ([PR #225](https://github.com/canonical/opensearch-single-kernel-library/pull/225))
-- Stop showing transient backup configuration errors right after integrating a backup integrator
-  ([PR #226](https://github.com/canonical/opensearch-single-kernel-library/pull/226))
-- \[[DPE-11398](https://warthogs.atlassian.net/browse/DPE-11398)\] Fix removal of custom CA chains for S3 backups
-  ([PR #227](https://github.com/canonical/opensearch-single-kernel-library/pull/227))
-- \[[DPE-11190](https://warthogs.atlassian.net/browse/DPE-11190)\] Show a status instead of crashing the charm on an
-  invalid OpenSearch role ([PR #229](https://github.com/canonical/opensearch-single-kernel-library/pull/229))
-- Fix the "Missing TLS relation" status shown while a unit is being removed
-  ([PR #230](https://github.com/canonical/opensearch-single-kernel-library/pull/230))
-- Fix several issues found in integration tests, including missing S3 credentials, failing restores, readiness checks
-  after start, mixed-version upgrades and stale secret references
-  ([PR #231](https://github.com/canonical/opensearch-single-kernel-library/pull/231))
-- Fix secret access failures: retry instead of crashing, keep credentials in sync and clear stale secret references
-  ([PR #235](https://github.com/canonical/opensearch-single-kernel-library/pull/235))
 - Fix large deployments confusing the main and failover applications
   ([PR #236](https://github.com/canonical/opensearch-single-kernel-library/pull/236))
-- Fix several issues: a crash on missing relation data during removal, backup credentials on failover, client TLS CA
-  updates and invalid JSON for GCS credentials
-  ([PR #245](https://github.com/canonical/opensearch-single-kernel-library/pull/245))
-- Fix lost certificate expiry events after a leader change
-  ([PR #260](https://github.com/canonical/opensearch-single-kernel-library/pull/260))
-- Fix CA rotation flags not being cleared, which skipped later certificate renewals
-  ([PR #262](https://github.com/canonical/opensearch-single-kernel-library/pull/262))
-- \[[DPE-11268](https://warthogs.atlassian.net/browse/DPE-11268)\] Fix rejected role changes being applied anyway and
-  triggering an extra restart ([PR #272](https://github.com/canonical/opensearch-single-kernel-library/pull/272))
+- \[[DPE-10850](https://warthogs.atlassian.net/browse/DPE-10850)\] Fix backward incompatibility in upgrades
+  ([PR #151](https://github.com/canonical/opensearch-single-kernel-library/pull/151))
 - \[[DPE-11950](https://warthogs.atlassian.net/browse/DPE-11950)\] Fix incomplete upgrades, hook crashes and inaccurate
   statuses during lifecycle operations
   ([PR #284](https://github.com/canonical/opensearch-single-kernel-library/pull/284))
-- Fix recovering object storage credentials when the main application is promoted again after demotion
-  ([PR #285](https://github.com/canonical/opensearch-single-kernel-library/pull/285))
+- \[[DPE-10876](https://warthogs.atlassian.net/browse/DPE-10876)\]\[[DPE-10893](https://warthogs.atlassian.net/browse/DPE-10893)\]
+  Fix a race in the cluster formation check and the node status check in `peer-relation-changed`
+  ([PR #153](https://github.com/canonical/opensearch-single-kernel-library/pull/153),
+  [PR #159](https://github.com/canonical/opensearch-single-kernel-library/pull/159))
 - \[[DPE-11346](https://warthogs.atlassian.net/browse/DPE-11346)\] Fix voting exclusions handling when units leave or
   start ([PR #286](https://github.com/canonical/opensearch-single-kernel-library/pull/286))
+- \[[DPE-11268](https://warthogs.atlassian.net/browse/DPE-11268)\] Fix rejected role changes being applied anyway and
+  triggering an extra restart ([PR #272](https://github.com/canonical/opensearch-single-kernel-library/pull/272))
+- Fix TLS certificate renewal and CA rotation: skipped renewals, lost certificate expiry events after a leader change,
+  CA rotation flags that were not cleared, and CA rotation not reaching external clients
+  ([PR #173](https://github.com/canonical/opensearch-single-kernel-library/pull/173),
+  [PR #260](https://github.com/canonical/opensearch-single-kernel-library/pull/260),
+  [PR #262](https://github.com/canonical/opensearch-single-kernel-library/pull/262),
+  [PR #202](https://github.com/canonical/opensearch-single-kernel-library/pull/202))
+- \[[DPE-11398](https://warthogs.atlassian.net/browse/DPE-11398)\] Fix removal of custom CA chains for S3 backups
+  ([PR #227](https://github.com/canonical/opensearch-single-kernel-library/pull/227))
+- Fix unusable partial snapshots caused by prematurely closed connections to Azure
+  ([PR #163](https://github.com/canonical/opensearch-single-kernel-library/pull/163))
+- Fix lost keystore credentials for plugins and backups after a pod restart or refresh
+  ([PR #207](https://github.com/canonical/opensearch-single-kernel-library/pull/207))
+- Fix recovering object storage credentials when the main application is promoted again after demotion
+  ([PR #285](https://github.com/canonical/opensearch-single-kernel-library/pull/285))
+- Fix secret access failures: retry instead of crashing, keep credentials in sync and clear stale secret references
+  ([PR #235](https://github.com/canonical/opensearch-single-kernel-library/pull/235))
+- Fix several issues: a crash on missing relation data during removal, backup credentials on failover, client TLS CA
+  updates and invalid JSON for GCS credentials
+  ([PR #245](https://github.com/canonical/opensearch-single-kernel-library/pull/245))
+- Fix issues when units or relations are removed: a crash when a peer cluster application is removed, clean-ups when a
+  relation departs, a deferred start event and a misleading "Missing TLS relation" status
+  ([PR #171](https://github.com/canonical/opensearch-single-kernel-library/pull/171),
+  [PR #193](https://github.com/canonical/opensearch-single-kernel-library/pull/193),
+  [PR #204](https://github.com/canonical/opensearch-single-kernel-library/pull/204),
+  [PR #230](https://github.com/canonical/opensearch-single-kernel-library/pull/230))
+- \[[DPE-11184](https://warthogs.atlassian.net/browse/DPE-11184)\] Fix client index status being checked before the
+  index is requested and clearing other clients' statuses
+  ([PR #208](https://github.com/canonical/opensearch-single-kernel-library/pull/208))
+- Fix profile validation when the profile configuration changes
+  ([PR #225](https://github.com/canonical/opensearch-single-kernel-library/pull/225))
+- \[[DPE-11190](https://warthogs.atlassian.net/browse/DPE-11190)\] Show a status instead of crashing the charm on an
+  invalid OpenSearch role ([PR #229](https://github.com/canonical/opensearch-single-kernel-library/pull/229))
+
+<!-- Border cases left out of the list:
+- Fix the `set-password` action description and add the missing data-integrator step to the OAuth guide ([PR #881](https://github.com/canonical/opensearch-operator/pull/881)) - action metadata and documentation fix
+- Include the charm icon in the charm package ([PR #888](https://github.com/canonical/opensearch-operator/pull/888)) - cosmetic
+- Fix excessive HTTP request logging by the Kubernetes client at the debug log level ([PR #185](https://github.com/canonical/opensearch-single-kernel-library/pull/185)) - log noise only
+- Increase the snapshot status request timeout from 5 to 30 seconds ([PR #206](https://github.com/canonical/opensearch-single-kernel-library/pull/206)) - changes product code, but was found by a GCS integration test; the reviewer of PR #896 considered it a test update
+- Fix deleting fields with empty values ([PR #209](https://github.com/canonical/opensearch-single-kernel-library/pull/209)) - niche
+- Stop showing transient backup configuration errors right after integrating a backup integrator ([PR #226](https://github.com/canonical/opensearch-single-kernel-library/pull/226)) - transient message only
+- Fix several issues found in integration tests, including missing S3 credentials, failing restores, readiness checks after start, mixed-version upgrades and stale secret references ([PR #231](https://github.com/canonical/opensearch-single-kernel-library/pull/231)) - titled as an integration test fix and too vague to describe
+-->
 
 ### Other improvements
 
@@ -143,39 +129,34 @@ This release includes the following other improvements:
 
 - \[[DPE-10677](https://warthogs.atlassian.net/browse/DPE-10677)\] Group the K8s and machine charms in a single
   repository ([PR #830](https://github.com/canonical/opensearch-operator/pull/830))
-- Fix the OCI image tag in the K8s charm metadata and use the OpenSearch charmed rock
-  ([PR #836](https://github.com/canonical/opensearch-operator/pull/836))
 - \[[DPE-10534](https://warthogs.atlassian.net/browse/DPE-10534)\] Rework status handling so that statuses are derived
   from the current state and reasserted on every status update
   ([PR #128](https://github.com/canonical/opensearch-single-kernel-library/pull/128))
-- Refactor the Terraform modules for the charm and product deployments
-  ([PR #861](https://github.com/canonical/opensearch-operator/pull/861))
-- Allow the Juju Terraform provider 2.2.1 and later in the Terraform modules
-  ([PR #890](https://github.com/canonical/opensearch-operator/pull/890))
+- Refactor the Terraform modules for the charm and product deployments, and allow the Juju Terraform provider 2.2.1 and
+  later ([PR #861](https://github.com/canonical/opensearch-operator/pull/861),
+  [PR #890](https://github.com/canonical/opensearch-operator/pull/890))
 - \[[DPE-10428](https://warthogs.atlassian.net/browse/DPE-10428)\] Restructure, rewrite and update the OpenSearch
   documentation ([PR #827](https://github.com/canonical/opensearch-operator/pull/827))
-- Update the deploy guide for K8s ([PR #840](https://github.com/canonical/opensearch-operator/pull/840))
-- \[[DPE-10924](https://warthogs.atlassian.net/browse/DPE-10924)\] Add the K8s upgrades guide
-  ([PR #857](https://github.com/canonical/opensearch-operator/pull/857))
-- Add the K8s COS monitoring guide ([PR #874](https://github.com/canonical/opensearch-operator/pull/874))
-- Update the large deployment guide for K8s ([PR #875](https://github.com/canonical/opensearch-operator/pull/875))
-- Add the GCS backup guide ([PR #852](https://github.com/canonical/opensearch-operator/pull/852))
-- \[[DPE-10925](https://warthogs.atlassian.net/browse/DPE-10925)\] Add the LDAP guide
-  ([PR #856](https://github.com/canonical/opensearch-operator/pull/856))
-- Add the LDAP Authentik guide and fix certificate endpoint references in the documentation
-  ([PR #878](https://github.com/canonical/opensearch-operator/pull/878))
+- Add and update the K8s guides: deployment, upgrades (\[[DPE-10924](https://warthogs.atlassian.net/browse/DPE-10924)\]
+  [PR #857](https://github.com/canonical/opensearch-operator/pull/857)), large deployments and COS monitoring
+  ([PR #840](https://github.com/canonical/opensearch-operator/pull/840),
+  [PR #875](https://github.com/canonical/opensearch-operator/pull/875),
+  [PR #874](https://github.com/canonical/opensearch-operator/pull/874))
+- Add the GCS backup, LDAP (\[[DPE-10925](https://warthogs.atlassian.net/browse/DPE-10925)\]
+  [PR #856](https://github.com/canonical/opensearch-operator/pull/856)) and LDAP Authentik guides
+  ([PR #852](https://github.com/canonical/opensearch-operator/pull/852),
+  [PR #878](https://github.com/canonical/opensearch-operator/pull/878))
 - Backport the OpenSearch and OpenSearch Dashboards charmed rock changes from 3.x: heap dump logs are written to a file
   instead of being lost, and OpenSearch Dashboards can load `node.options`
   ([PR #61](https://github.com/canonical/opensearch-artifacts/pull/61))
 
-<!--
+<!-- Border cases left out of the list:
+- Fix the OCI image tag in the K8s charm metadata and use the OpenSearch charmed rock ([PR #836](https://github.com/canonical/opensearch-operator/pull/836)) - metadata fix before the first release
 - Add the OpenSearch 2.x standard rock with ARM64 support ([PR #31](https://github.com/canonical/opensearch-artifacts/pull/31)) - the K8s charm uses the charmed rock, not the standard rock
 - Add the OpenSearch chiseled 2.x rock and snap ([PR #24](https://github.com/canonical/opensearch-artifacts/pull/24)) - the K8s charm uses the charmed rock, not the chiseled rock
 - Backport OpenSearch standard snap changes from 3.x ([PR #52](https://github.com/canonical/opensearch-artifacts/pull/52)) and chiseled snap and OpenSearch Dashboards changes ([PR #57](https://github.com/canonical/opensearch-artifacts/pull/57)) - snap changes; the charmed rocks stage the snaps, so the changes may reach the rock
 - Fix rock lookup so that all rocks are published ([PR #36](https://github.com/canonical/opensearch-artifacts/pull/36)) - release tooling
 - Add the contributor's guide and refactor contacts ([PR #853](https://github.com/canonical/opensearch-operator/pull/853)) - minor documentation change
-- Fix high-priority regressions compared to the previous charm ([PR #110](https://github.com/canonical/opensearch-single-kernel-library/pull/110)) - no detail on what was fixed
-- \[[DPE-10923](https://warthogs.atlassian.net/browse/DPE-10923)\] Fix medium-priority regressions compared to the previous charm ([PR #211](https://github.com/canonical/opensearch-single-kernel-library/pull/211)) - no detail on what was fixed
 - Fix issues found in integration tests, including missing FQDN checks in TLS and password change handling ([PR #143](https://github.com/canonical/opensearch-single-kernel-library/pull/143)) - titled as an integration test fix but changes product code
 - Enable integration tests skipped for OpenSearch Dashboards ([PR #255](https://github.com/canonical/opensearch-single-kernel-library/pull/255)) - touches many source files, but the description mentions only tests
 - Bump dependencies that raise security vulnerabilities ([PR #96](https://github.com/canonical/opensearch-single-kernel-library/pull/96)), for the 2.19.6 release ([PR #156](https://github.com/canonical/opensearch-single-kernel-library/pull/156)) and for the 2.19.6 stable release ([PR #264](https://github.com/canonical/opensearch-single-kernel-library/pull/264)) - security-motivated dependency updates; no CVE listed

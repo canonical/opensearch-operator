@@ -19,8 +19,9 @@ Double-check
 - Verify the Dashboards charm revisions 105-108 (supplied, not tagged yet) and the architecture-to-revision pairing for all charm revisions. Add links to the Dashboards revision tags when they exist.
 - Verify the release date and that the minimum Juju version (3.5+) still applies.
 - The list is curated: K8s-only changes, routine `opensearch-*-charms-single-kernel` bump PRs, CI, test, release-tooling and minor documentation changes were left out, and duplicate commit entries were merged. The list is therefore not exhaustive.
-- Entries were moved to Features, Security and Bug fixes, and reworded, based on PR descriptions. Check the claims in the Bug fixes and Features sections.
-- Review the border cases in the comments at the end of the Bug fixes and Other improvements sections of each component, and decide whether to include them.
+- Entries were moved to Features and Bug fixes, and reworded, based on PR descriptions. Check the claims in the Bug fixes and Features sections.
+- Review the border cases in the hidden comments at the end of the sections, and decide whether to include them. Entries rejected in the PR #896 review (#190, #110, #211) are already removed.
+- Open reviewer questions (PR #896): confirm whether library PR #206 (snapshot timeout, changes product code) and the snap entries PR #31, #24, #52 and #57 (chiseled snap, ARM64 snap, standard snap backport) belong in the notes.
 - Snap packaging entries shared by both products (OpenSearch and Dashboards 2.19.6 release, chiseled snap backport) are listed under Charmed OpenSearch. Rock-only changes (K8s) are left out. The previous snaps (OpenSearch rev98, Dashboards rev54) have no tags, so check that no earlier snap change slipped in.
 - The Jira link DPE-762 on library PR #69 was removed because it does not resolve; it is probably a typo of DPE-9762.
 - An unpublished "Revisions 430-433" draft exists on branch release-notes-11.26; delete or supersede it.
@@ -59,13 +60,6 @@ This release includes the following new features:
 - Release the OpenSearch and OpenSearch Dashboards 2.19.6 snaps
   ([PR #15](https://github.com/canonical/opensearch-artifacts/pull/15))
 - Publish the OpenSearch 2.19.7 snap ([PR #51](https://github.com/canonical/opensearch-artifacts/pull/51))
-
-### Security
-
-This release includes the following security fixes:
-
-- Remove logging that could leak passwords
-  ([PR #190](https://github.com/canonical/opensearch-single-kernel-library/pull/190))
 
 ### Bug fixes
 
@@ -179,8 +173,6 @@ This release includes the following other improvements:
 - \[[DPE-10677](https://warthogs.atlassian.net/browse/DPE-10677)\] Group the Kubernetes and VM charms in a single repository ([PR #830](https://github.com/canonical/opensearch-operator/pull/830)) - repository restructuring; unclear if it is relevant for VM users
 - Finalise the documentation URL migration ([PR #826](https://github.com/canonical/opensearch-operator/pull/826)) - the documentation moved to a new URL; may be worth a mention
 - \[[DPE-10300](https://warthogs.atlassian.net/browse/DPE-10300)\] Fix TLS keystore and truststore handling and CA rotation logic ([PR #85](https://github.com/canonical/opensearch-single-kernel-library/pull/85)) - titled as an integration test fix but changes product code
-- Fix high-priority regressions compared to the previous charm ([PR #110](https://github.com/canonical/opensearch-single-kernel-library/pull/110)) - no detail on what was fixed; the regressions were fixed before this release shipped the new code
-- \[[DPE-10923](https://warthogs.atlassian.net/browse/DPE-10923)\] Fix medium-priority regressions compared to the previous charm ([PR #211](https://github.com/canonical/opensearch-single-kernel-library/pull/211)) - no detail on what was fixed
 - Fix issues found in integration tests, including missing FQDN checks in TLS and password change handling ([PR #143](https://github.com/canonical/opensearch-single-kernel-library/pull/143)) - titled as an integration test fix but changes product code, partly K8s-specific
 - Enable integration tests skipped for OpenSearch Dashboards ([PR #255](https://github.com/canonical/opensearch-single-kernel-library/pull/255)) - touches many source files, but the description mentions only tests
 - Bump dependencies that raise security vulnerabilities ([PR #96](https://github.com/canonical/opensearch-single-kernel-library/pull/96)) - security-motivated dependency update; no CVE listed
