@@ -30,7 +30,7 @@ See all [Machine releases](reference-release-notes-machine-index).
 Kubernetes releases are published in the `2/edge` channel of Charmhub, where `2` indicates the major version of
 OpenSearch.
 
-No release notes have been published for Kubernetes yet.
+- [Revisions 81-85](reference-release-notes-revision-81-85) - December 2026
 
 See all [Kubernetes releases](reference-release-notes-k8s-index).
 
