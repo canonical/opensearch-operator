@@ -4,22 +4,6 @@ myst:
     description: Charmed OpenSearch K8s Revisions 81-85 release notes - the first release of Charmed OpenSearch on Kubernetes with OpenSearch 2.19.7, ARM64 support and LDAP integration.
 ---
 
-<!--
-REVIEW NOTES (remove before publishing)
-
-Scope: first K8s release notes; track 2/edge; ranges start where K8s work began in each repository (the earlier opensearch-k8s/rev73-80 were never documented, so they are covered here). Ends: operator f217f0b2ed (opensearch-k8s/rev81-85), Dashboards operator bdccd64134 (2/edge HEAD, untagged), libraries v2.0.12 and v2.0.4, artifacts 8940e9fb5d. Archived canonical/opensearch-k8s-operator (29 commits without PRs) is not included.
-
-Check before publishing
-- Replace the predicted Dashboards K8s revisions 24-27 with the published ones and link them to their tags. The latest tags are rev22 and rev23 (2.19.6). The base and architecture order is assumed to match OpenSearch K8s.
-- Verify the OpenSearch K8s revisions and platforms (81 22.04 ARM64, 83 24.04 ARM64, 84 22.04 AMD64, 85 24.04 AMD64) and that there is no revision 82.
-- Verify the snap revision behind each rock (OpenSearch 412 AMD64 and 413 ARM64, Dashboards 287 AMD64 and 286 ARM64). The charmed rocks stage the snaps of the same name; the image digests are pinned in `kubernetes/metadata.yaml` of both charms.
-- Verify the release date and the minimum Juju version (3.5+ is copied from the machine notes; the K8s charms declare only `k8s-api`).
-- Library PR #85 is listed under Bug fixes (it changes TLS and CA rotation code, but its title says integration tests). Library PR #64 is listed as the K8s support feature because it carries the "Add K8s support" commit.
-- The list is curated and not exhaustive. Auto-sort was on and moved entries by title and changed files; check the Features and Bug fixes sections.
-- Review the border cases in the hidden comments at the end of the sections, and decide whether to include them. Entries rejected in the PR #896 review (#190, #110, #211) are already removed.
-- Library PR #206 (snapshot status timeout) was moved to the border cases after the PR #896 review; decide whether it belongs in the notes.
--->
-
 (reference-release-notes-revision-81-85)=
 
 # Revisions 81-85
@@ -113,16 +97,6 @@ This release includes the following bug fixes:
 - \[[DPE-11190](https://warthogs.atlassian.net/browse/DPE-11190)\] Show a status instead of crashing the charm on an
   invalid OpenSearch role ([PR #229](https://github.com/canonical/opensearch-single-kernel-library/pull/229))
 
-<!-- Border cases left out of the list:
-- Fix the `set-password` action description and add the missing data-integrator step to the OAuth guide ([PR #881](https://github.com/canonical/opensearch-operator/pull/881)) - action metadata and documentation fix
-- Include the charm icon in the charm package ([PR #888](https://github.com/canonical/opensearch-operator/pull/888)) - cosmetic
-- Fix excessive HTTP request logging by the Kubernetes client at the debug log level ([PR #185](https://github.com/canonical/opensearch-single-kernel-library/pull/185)) - log noise only
-- Increase the snapshot status request timeout from 5 to 30 seconds ([PR #206](https://github.com/canonical/opensearch-single-kernel-library/pull/206)) - changes product code, but was found by a GCS integration test; the reviewer of PR #896 considered it a test update
-- Fix deleting fields with empty values ([PR #209](https://github.com/canonical/opensearch-single-kernel-library/pull/209)) - niche
-- Stop showing transient backup configuration errors right after integrating a backup integrator ([PR #226](https://github.com/canonical/opensearch-single-kernel-library/pull/226)) - transient message only
-- Fix several issues found in integration tests, including missing S3 credentials, failing restores, readiness checks after start, mixed-version upgrades and stale secret references ([PR #231](https://github.com/canonical/opensearch-single-kernel-library/pull/231)) - titled as an integration test fix and too vague to describe
--->
-
 ### Other improvements
 
 This release includes the following other improvements:
@@ -149,20 +123,6 @@ This release includes the following other improvements:
 - Backport the OpenSearch and OpenSearch Dashboards charmed rock changes from 3.x: heap dump logs are written to a file
   instead of being lost, and OpenSearch Dashboards can load `node.options`
   ([PR #61](https://github.com/canonical/opensearch-artifacts/pull/61))
-
-<!-- Border cases left out of the list:
-- Fix the OCI image tag in the K8s charm metadata and use the OpenSearch charmed rock ([PR #836](https://github.com/canonical/opensearch-operator/pull/836)) - metadata fix before the first release
-- Add the OpenSearch 2.x standard rock with ARM64 support ([PR #31](https://github.com/canonical/opensearch-artifacts/pull/31)) - the K8s charm uses the charmed rock, not the standard rock
-- Add the OpenSearch chiseled 2.x rock and snap ([PR #24](https://github.com/canonical/opensearch-artifacts/pull/24)) - the K8s charm uses the charmed rock, not the chiseled rock
-- Backport OpenSearch standard snap changes from 3.x ([PR #52](https://github.com/canonical/opensearch-artifacts/pull/52)) and chiseled snap and OpenSearch Dashboards changes ([PR #57](https://github.com/canonical/opensearch-artifacts/pull/57)) - snap changes; the charmed rocks stage the snaps, so the changes may reach the rock
-- Fix rock lookup so that all rocks are published ([PR #36](https://github.com/canonical/opensearch-artifacts/pull/36)) - release tooling
-- Add the contributor's guide and refactor contacts ([PR #853](https://github.com/canonical/opensearch-operator/pull/853)) - minor documentation change
-- Fix issues found in integration tests, including missing FQDN checks in TLS and password change handling ([PR #143](https://github.com/canonical/opensearch-single-kernel-library/pull/143)) - titled as an integration test fix but changes product code
-- Enable integration tests skipped for OpenSearch Dashboards ([PR #255](https://github.com/canonical/opensearch-single-kernel-library/pull/255)) - touches many source files, but the description mentions only tests
-- Bump dependencies that raise security vulnerabilities ([PR #96](https://github.com/canonical/opensearch-single-kernel-library/pull/96)), for the 2.19.6 release ([PR #156](https://github.com/canonical/opensearch-single-kernel-library/pull/156)) and for the 2.19.6 stable release ([PR #264](https://github.com/canonical/opensearch-single-kernel-library/pull/264)) - security-motivated dependency updates; no CVE listed
-- Restore logs for peer-relation events during upgrades ([PR #294](https://github.com/canonical/opensearch-single-kernel-library/pull/294)) - minor user-visible logging change
-- K8s integration tests, CI and unit tests (library PR #93, #111, #121, #134 and #201) - tests and CI only
--->
 
 ## Charmed OpenSearch Dashboards
 
@@ -209,14 +169,6 @@ This release includes the following other improvements:
   ([PR #273](https://github.com/canonical/opensearch-dashboards-operator/pull/273))
 - Add the K8s deploy how-to ([PR #295](https://github.com/canonical/opensearch-dashboards-operator/pull/295))
 - Add the K8s COS monitoring guide ([PR #294](https://github.com/canonical/opensearch-dashboards-operator/pull/294))
-
-<!--
-- Use only one OpenSearch Dashboards snap that includes the Prometheus exporter ([PR #41](https://github.com/canonical/opensearch-artifacts/pull/41)) - snap change; the charmed rock stages the snap
-- \[[DPE-10679](https://warthogs.atlassian.net/browse/DPE-10679)\] Fix upgrade tests after the K8s release ([PR #61](https://github.com/canonical/opensearch-dashboards-single-kernel-library/pull/61)) - titled as a test fix, but also changes the restart and health check handling of the K8s workload and adds ingress status messages
-- Bump dependencies to address CVEs ([PR #58](https://github.com/canonical/opensearch-dashboards-single-kernel-library/pull/58)) and for the 2.19.6 stable release ([PR #114](https://github.com/canonical/opensearch-dashboards-single-kernel-library/pull/114)) - security-motivated dependency updates; no CVE listed
-- \[[DPE-10681](https://warthogs.atlassian.net/browse/DPE-10681)\] Fix the release workflow and the documentation reference after the charm split ([PR #278](https://github.com/canonical/opensearch-dashboards-operator/pull/278)) - release tooling
-- Update the tutorial for the certificates interface integration ([PR #297](https://github.com/canonical/opensearch-dashboards-operator/pull/297)) - minor documentation change
--->
 
 ## Compatibility
 
