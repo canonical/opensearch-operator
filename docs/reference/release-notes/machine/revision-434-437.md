@@ -11,11 +11,11 @@ myst:
 December 2, 2026
 
 This release of the OpenSearch Operator updates OpenSearch and OpenSearch Dashboards to version 2.19.7. It adds ARM64
-support for both charms, LDAP integration, and moves both charms to the single-kernel libraries for OpenSearch and
+support for both charms and LDAP integration. Both charms now use the single-kernel libraries for OpenSearch and
 OpenSearch Dashboards.
 
-It also includes fixes for TLS certificate renewal, CA rotation, upgrades, large deployments, status reporting, snap
-installation and object storage credentials, and refactored Terraform modules.
+It also refactors the Terraform modules and includes fixes for TLS certificate renewal, CA rotation, upgrades, large
+deployments, status reporting, snap installation and object storage credentials.
 
 [Charmhub](https://charmhub.io/opensearch) | [Deploy guide](how-to-deploy-standard) |
 [Upgrade instructions](how-to-minor-upgrade) | [System requirements](reference-system-requirements)
@@ -82,8 +82,8 @@ This release includes the following bug fixes:
   ([PR #227](https://github.com/canonical/opensearch-single-kernel-library/pull/227))
 - Fix OpenSearch being reported as stopped when several processes use port 9200
   ([PR #228](https://github.com/canonical/opensearch-single-kernel-library/pull/228))
-- Show a status instead of crashing the charm on an invalid OpenSearch role
-  ([PR #229](https://github.com/canonical/opensearch-single-kernel-library/pull/229))
+- \[[DPE-11190](https://warthogs.atlassian.net/browse/DPE-11190)\] Show a status instead of crashing the charm on an
+  invalid OpenSearch role ([PR #229](https://github.com/canonical/opensearch-single-kernel-library/pull/229))
 - Fix the "Missing TLS relation" status shown while a unit is being removed
   ([PR #230](https://github.com/canonical/opensearch-single-kernel-library/pull/230))
 - Fix several issues found in integration tests, including missing S3 credentials, failing restores, readiness checks
@@ -136,7 +136,7 @@ This release includes the following other improvements:
 - Add the LDAP Authentik guide and fix certificate endpoint references in the documentation
   ([PR #878](https://github.com/canonical/opensearch-operator/pull/878))
 - Backport OpenSearch standard snap improvements from 3.x: two ways to configure `opensearch.yml`, a plugin
-  compatibility check on refresh, persistence of user-added CA certificates on refresh, and fixes for the heap dump
+  compatibility check on refresh, persistence of user-added CA certificates on refresh and fixes for the heap dump
   argument and the temporary keystore ([PR #52](https://github.com/canonical/opensearch-artifacts/pull/52))
 - Backport OpenSearch chiseled snap and OpenSearch Dashboards snap changes from 3.x
   ([PR #57](https://github.com/canonical/opensearch-artifacts/pull/57))
@@ -190,16 +190,16 @@ This release includes the following other improvements:
 
 ## Compatibility
 
-The following table lists the charm revisions, supported Ubuntu bases and architectures, and the artifacts used by this
-release. Each charm is published as four revisions, one for every combination of Ubuntu base and architecture.
+The following table lists the charm revisions in this release with their Ubuntu bases, hardware architectures and
+artifacts. Each charm is published as four revisions, one for every combination of Ubuntu base and architecture.
 
-| Charm                         | Revision                                                                       | Ubuntu base | Hardware architecture | OpenSearch version                                                                         | Minimum Juju version | Artifacts                                                        |
-| :---------------------------- | :----------------------------------------------------------------------------- | :---------- | :-------------------- | :----------------------------------------------------------------------------------------- | :------------------- | :--------------------------------------------------------------- |
-| Charmed OpenSearch            | [434](https://github.com/canonical/opensearch-operator/tree/opensearch/rev434) | 24.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 413](https://snapcraft.io/opensearch)            |
-| Charmed OpenSearch            | [435](https://github.com/canonical/opensearch-operator/tree/opensearch/rev435) | 24.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 412](https://snapcraft.io/opensearch)            |
-| Charmed OpenSearch            | [436](https://github.com/canonical/opensearch-operator/tree/opensearch/rev436) | 22.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 412](https://snapcraft.io/opensearch)            |
-| Charmed OpenSearch            | [437](https://github.com/canonical/opensearch-operator/tree/opensearch/rev437) | 22.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 413](https://snapcraft.io/opensearch)            |
-| Charmed OpenSearch Dashboards | 105                                                                            | 24.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 286](https://snapcraft.io/opensearch-dashboards) |
-| Charmed OpenSearch Dashboards | 106                                                                            | 24.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
-| Charmed OpenSearch Dashboards | 107                                                                            | 22.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 286](https://snapcraft.io/opensearch-dashboards) |
-| Charmed OpenSearch Dashboards | 108                                                                            | 22.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
+| Charm                         | Revision                                                                                             | Ubuntu base | Hardware architecture | OpenSearch version                                                                         | Minimum Juju version | Artifacts                                                        |
+| :---------------------------- | :--------------------------------------------------------------------------------------------------- | :---------- | :-------------------- | :----------------------------------------------------------------------------------------- | :------------------- | :--------------------------------------------------------------- |
+| Charmed OpenSearch            | [434](https://github.com/canonical/opensearch-operator/tree/opensearch/rev434)                       | 24.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 413](https://snapcraft.io/opensearch)            |
+| Charmed OpenSearch            | [435](https://github.com/canonical/opensearch-operator/tree/opensearch/rev435)                       | 24.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 412](https://snapcraft.io/opensearch)            |
+| Charmed OpenSearch            | [436](https://github.com/canonical/opensearch-operator/tree/opensearch/rev436)                       | 22.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 412](https://snapcraft.io/opensearch)            |
+| Charmed OpenSearch            | [437](https://github.com/canonical/opensearch-operator/tree/opensearch/rev437)                       | 22.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7)            | 3.5+                 | Snap: [revision 413](https://snapcraft.io/opensearch)            |
+| Charmed OpenSearch Dashboards | [101](https://github.com/canonical/opensearch-dashboards-operator/tree/opensearch-dashboards/rev101) | 24.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 286](https://snapcraft.io/opensearch-dashboards) |
+| Charmed OpenSearch Dashboards | [102](https://github.com/canonical/opensearch-dashboards-operator/tree/opensearch-dashboards/rev102) | 22.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 286](https://snapcraft.io/opensearch-dashboards) |
+| Charmed OpenSearch Dashboards | [103](https://github.com/canonical/opensearch-dashboards-operator/tree/opensearch-dashboards/rev103) | 24.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
+| Charmed OpenSearch Dashboards | [104](https://github.com/canonical/opensearch-dashboards-operator/tree/opensearch-dashboards/rev104) | 22.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
