@@ -34,8 +34,8 @@ Double-check
 December 2, 2026
 
 This release of the OpenSearch Operator updates OpenSearch and OpenSearch Dashboards to version 2.19.7. It adds ARM64
-support for both charms, LDAP integration and a chiseled OpenSearch snap, and moves both charms to the single-kernel
-libraries for OpenSearch and OpenSearch Dashboards.
+support for both charms, LDAP integration, and moves both charms to the single-kernel libraries for OpenSearch and
+OpenSearch Dashboards.
 
 It also includes fixes for TLS certificate renewal, CA rotation, upgrades, large deployments, status reporting, snap
 installation and object storage credentials, and refactored Terraform modules.
@@ -56,7 +56,6 @@ This release includes the following new features:
 - Upgrade OpenSearch to 2.19.6 ([PR #150](https://github.com/canonical/opensearch-single-kernel-library/pull/150))
 - Upgrade OpenSearch to 2.19.7 ([PR #289](https://github.com/canonical/opensearch-single-kernel-library/pull/289))
 - Add ARM64 support to the OpenSearch snap ([PR #31](https://github.com/canonical/opensearch-artifacts/pull/31))
-- Add the OpenSearch chiseled snap ([PR #24](https://github.com/canonical/opensearch-artifacts/pull/24))
 - Release the OpenSearch and OpenSearch Dashboards 2.19.6 snaps
   ([PR #15](https://github.com/canonical/opensearch-artifacts/pull/15))
 - Publish the OpenSearch 2.19.7 snap ([PR #51](https://github.com/canonical/opensearch-artifacts/pull/51))
@@ -248,12 +247,3 @@ release. Each charm is published as four revisions, one for every combination of
 | Charmed OpenSearch Dashboards | 106                                                                            | 24.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
 | Charmed OpenSearch Dashboards | 107                                                                            | 22.04       | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 286](https://snapcraft.io/opensearch-dashboards) |
 | Charmed OpenSearch Dashboards | 108                                                                            | 22.04       | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch-Dashboards/releases/tag/2.19.7) | 3.5+                 | Snap: [revision 287](https://snapcraft.io/opensearch-dashboards) |
-
-### Chiseled snap
-
-This release also provides the OpenSearch chiseled snap with the following revisions:
-
-| Snap                                                            | Revision | Hardware architecture | OpenSearch version                                                              |
-| :-------------------------------------------------------------- | :------- | :-------------------- | :------------------------------------------------------------------------------ |
-| [OpenSearch chiseled](https://snapcraft.io/opensearch-chiseled) | 253      | AMD64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7) |
-| [OpenSearch chiseled](https://snapcraft.io/opensearch-chiseled) | 252      | ARM64                 | [v2.19.7](https://github.com/opensearch-project/OpenSearch/releases/tag/2.19.7) |
